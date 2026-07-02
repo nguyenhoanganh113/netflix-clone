@@ -1,0 +1,13 @@
+.git
+.idea
+.vscode
+target
+build
+dist
+.env
+*.iml
+*.log
+HELP.md
+Dockerfile
+docker-compose*.yml
+docker-compose*.yaml
