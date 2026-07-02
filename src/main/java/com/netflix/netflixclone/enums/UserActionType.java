@@ -1,0 +1,20 @@
+package com.netflix.netflixclone.enums;
+
+public enum UserActionType {
+    LOGIN,
+    LOGOUT,
+    REGISTER,
+    VERIFY_EMAIL,
+    REQUEST_PASSWORD_RESET,
+    RESET_PASSWORD,
+    CHANGE_PASSWORD,
+    ADD_TO_WATCHLIST,
+    REMOVE_FROM_WATCHLIST,
+    CREATE_MOVIE,
+    UPDATE_MOVIE,
+    DELETE_MOVIE,
+    ASSIGN_ROLE,
+    REMOVE_ROLE,
+    GRANT_PERMISSION,
+    REVOKE_PERMISSION
+}
