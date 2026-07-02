@@ -1,7 +1,6 @@
 package com.netflix.netflixclone.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.netflix.netflixclone.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,9 +32,10 @@ public class User extends AbstractAuditingEntity {
     @Column(nullable = false)
     private String fullName;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Role role = Role.USER;
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    private Set<UserRole> userRoles = new HashSet<>();
 
     @Column(nullable = false)
     private boolean active = true;
@@ -93,5 +93,19 @@ public class User extends AbstractAuditingEntity {
 
     public void removeFromWatchlist(Movie movie) {
         watchlist.removeIf(item -> item.getMovie().equals(movie));
+    }
+
+    public void addRole(Role role) {
+        boolean alreadyExists = userRoles.stream()
+                .anyMatch(userRole -> userRole.getRole().equals(role));
+        if (alreadyExists) {
+            return;
+        }
+
+        userRoles.add(new UserRole(this, role));
+    }
+
+    public void removeRole(Role role) {
+        userRoles.removeIf(userRole -> userRole.getRole().equals(role));
     }
 }
